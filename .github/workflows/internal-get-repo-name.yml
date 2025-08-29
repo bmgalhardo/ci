@@ -1,0 +1,19 @@
+name: Reusable - Get Repository Name
+
+on:
+  workflow_call:
+    outputs:
+      repo_slug:
+        description: "Repository slug"
+        value: ${{ jobs.get-repo-name.outputs.repo_slug }}
+
+jobs:
+  get-repo-name:
+    runs-on: ubuntu-latest
+    outputs:
+      repo_slug: ${{ steps.repo_slug.outputs.repo_slug }}
+    steps:
+      - name: Get repository slug
+        id: repo_slug
+        run: echo "repo_slug=$(echo ${{ github.repository }} | cut -d'/' -f2)" >> $GITHUB_OUTPUT
+      - run: echo "Repo slug is ${{ steps.repo_slug.outputs.repo_slug }}"

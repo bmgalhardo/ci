@@ -1,0 +1,17 @@
+name: Docker Build and Push
+
+on:
+  workflow_call:
+    secrets:
+      DOCKERHUB_TOKEN: { required: true }
+
+jobs:
+  get-repo-name:
+    uses: ./.github/workflows/internal-get-repo-name.yml
+  build-push-docker:
+    needs: [get-repo-name]
+    uses: ./.github/workflows/internal-docker-build-push.yml
+    with:
+      repo_slug: ${{ needs.get-repo-name.outputs.repo_slug }}
+    secrets:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
